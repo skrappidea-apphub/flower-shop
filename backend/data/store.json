@@ -1,0 +1,172 @@
+{
+  "users": [
+    {
+      "id": "admin-1",
+      "name": "Admin User",
+      "email": "admin@flowershop.com",
+      "password": "0192023a7bbd73250516f069df18b500",
+      "role": "admin",
+      "phone": "9999999999",
+      "address": "Flower Shop HQ"
+    },
+    {
+      "id": "farmer-1",
+      "name": "Ravi Farmer",
+      "email": "farmer@flowershop.com",
+      "password": "4b3bcc3fd4c3c0ac234af3b9fd81c899",
+      "role": "farmer",
+      "phone": "8888888888",
+      "address": "Village Farm, Karnataka",
+      "farmName": "Ravi Organic Flowers"
+    },
+    {
+      "id": "685f6b3f-88ea-472d-8733-bdd0f48bc0ef",
+      "name": "shekhar chalwadi",
+      "email": "skrchalwadi@gmail.com",
+      "password": "e807f1fcf82d132f9bb018ca6738a19f",
+      "role": "farmer",
+      "phone": "7276742263",
+      "address": "",
+      "farmName": "flower",
+      "createdAt": "2026-12-19T17:05:11.292Z"
+    },
+    {
+      "id": "9322e959-5f8b-4d5e-94f1-92a175aa4f2d",
+      "name": "Ram",
+      "email": "skrchalwadicg@gmail.com",
+      "password": "e4439ffe8398f3c11d39cbf5ae383b58",
+      "role": "customer",
+      "phone": "9999999999",
+      "address": "",
+      "createdAt": "2026-12-19T17:07:50.310Z"
+    },
+    {
+      "id": "4ef2e275-530a-4395-b612-0acab728bbe2",
+      "name": "Ram1",
+      "email": "skrcha@gmail.com",
+      "password": "e807f1fcf82d132f9bb018ca6738a19f",
+      "role": "customer",
+      "phone": "9999999900",
+      "address": "",
+      "createdAt": "2026-12-19T17:09:55.546Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "p1",
+      "name": "Red Rose Bouquet",
+      "category": "Roses",
+      "price": 999,
+      "image": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500",
+      "description": "Beautiful hand-tied bouquet of 12 fresh red roses. Perfect for romantic occasions.",
+      "stock": 50,
+      "tags": [
+        "romantic",
+        "anniversary",
+        "bestseller"
+      ]
+    },
+    {
+      "id": "p2",
+      "name": "White Lily Arrangement",
+      "category": "Lilies",
+      "price": 1299,
+      "image": "https://images.unsplash.com/photo-1468327768560-75b778cbb551?w=500",
+      "description": "Elegant white lilies with greenery. Symbol of purity and peace.",
+      "stock": 30,
+      "tags": [
+        "sympathy",
+        "elegant",
+        "white"
+      ]
+    },
+    {
+      "id": "p3",
+      "name": "Mixed Spring Bouquet",
+      "category": "Mixed",
+      "price": 1499,
+      "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=500",
+      "description": "Vibrant mix of seasonal flowers including tulips, daisies, and carnations.",
+      "stock": 40,
+      "tags": [
+        "birthday",
+        "cheerful",
+        "spring"
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "Pink Carnation Bunch",
+      "category": "Carnations",
+      "price": 699,
+      "image": "https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=500",
+      "description": "Soft pink carnations, long-lasting and fragrant.",
+      "stock": 60,
+      "tags": [
+        "affordable",
+        "mother",
+        "daily"
+      ]
+    },
+    {
+      "id": "p5",
+      "name": "Sunflower Joy Bouquet",
+      "category": "Sunflowers",
+      "price": 899,
+      "image": "https://images.unsplash.com/photo-1470509037663-253afd7f0f51?w=500",
+      "description": "Bright sunflowers that bring instant happiness. Great for get-well or congratulations.",
+      "stock": 25,
+      "tags": [
+        "cheerful",
+        "congratulations",
+        "yellow"
+      ]
+    },
+    {
+      "id": "p6",
+      "name": "Orchid Elegance",
+      "category": "Orchids",
+      "price": 1999,
+      "image": "https://images.unsplash.com/photo-1567748157439-651aca2ff064?w=500",
+      "description": "Premium phalaenopsis orchid plant. Long-lasting luxury gift.",
+      "stock": 15,
+      "tags": [
+        "luxury",
+        "premium",
+        "plant"
+      ]
+    },
+    {
+      "id": "7b440cae-432a-4496-80ce-c65dfac32617",
+      "name": "Rose",
+      "category": "Mixed",
+      "price": 2,
+      "image": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=500",
+      "description": "Rose",
+      "stock": 3,
+      "tags": [
+        "Rose"
+      ],
+      "farmerId": "685f6b3f-88ea-472d-8733-bdd0f48bc0ef",
+      "farmerName": "shekhar chalwadi",
+      "farmName": "flower",
+      "uploadedAt": "2026-12-19T17:06:02.868Z"
+    }
+  ],
+  "orders": [],
+  "alerts": [
+    {
+      "id": "6cb06689-02ca-4a49-bb59-dde748094e06",
+      "type": "new_stock",
+      "message": "New stock uploaded by shekhar chalwadi: Rose (3 units) at ₹2",
+      "productId": "7b440cae-432a-4496-80ce-c65dfac32617",
+      "farmerId": "685f6b3f-88ea-472d-8733-bdd0f48bc0ef",
+      "farmerName": "shekhar chalwadi",
+      "farmName": "flower",
+      "phone": "7276742263",
+      "createdAt": "2026-12-19T17:06:02.868Z",
+      "read": false
+    }
+  ],
+  "pushSubscriptions": []
+}

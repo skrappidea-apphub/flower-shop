@@ -10,6 +10,11 @@ const orderRoutes = require('./routes/orders');
 const adminRoutes = require('./routes/admin');
 const farmerRoutes = require('./routes/farmer');
 const htmlRoutes = require('./routes/html');
+const addressRoutes = require('./routes/addresses');
+const wishlistRoutes = require('./routes/wishlist');
+const couponRoutes = require('./routes/coupons');
+const analyticsRoutes = require('./routes/analytics');
+const seoRoutes = require('./routes/seo');
 
 const { errorHandler } = require('./middleware/errorHandler');
 
@@ -37,6 +42,11 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/farmer', farmerRoutes);
 app.use('/api/html', htmlRoutes);
+app.use('/api/addresses', addressRoutes);
+app.use('/api/wishlist', wishlistRoutes);
+app.use('/api/coupons', couponRoutes);
+app.use('/api/analytics', analyticsRoutes);
+app.use('/api/seo', seoRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

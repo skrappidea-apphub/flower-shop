@@ -1,13 +1,14 @@
-const express = require('express');
-const router = express.Router();
-const md5 = require('md5');
+const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { v4: uuidv4 } = require('uuid');
 const { getStore, saveStore } = require('../models/store');
 const { JWT_SECRET } = require('../middleware/auth');
 
-// Register
-router.post('/register', (req, res) => {
+const express = require('express');
+const router = express.Router();
+
+// Register with bcrypt
+router.post('/register', async (req, res) => {
   const { name, email, password, phone, address, role, farmName } = req.body;
 
   if (!name || !email || !password) {
@@ -20,7 +21,8 @@ router.post('/register', (req, res) => {
     return res.status(400).json({ success: false, message: 'Email already registered' });
   }
 
-  const hashedPassword = md5(password); // One-way MD5 encryption
+  const salt = await bcrypt.genSalt(10);
+  const hashedPassword = await bcrypt.hash(password, salt);
 
   const allowedRole = ['customer', 'farmer'].includes(role) ? role : 'customer';
 
@@ -53,8 +55,8 @@ router.post('/register', (req, res) => {
   });
 });
 
-// Login
-router.post('/login', (req, res) => {
+// Login with bcrypt
+router.post('/login', async (req, res) => {
   const { email, password } = req.body;
 
   if (!email || !password) {
@@ -64,7 +66,12 @@ router.post('/login', (req, res) => {
   const store = getStore();
   const user = store.users.find(u => u.email.toLowerCase() === email.toLowerCase());
 
-  if (!user || user.password !== md5(password)) {
+  if (!user) {
+    return res.status(401).json({ success: false, message: 'Invalid email or password' });
+  }
+
+  const isMatch = await bcrypt.compare(password, user.password);
+  if (!isMatch) {
     return res.status(401).json({ success: false, message: 'Invalid email or password' });
   }
 

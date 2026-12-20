@@ -6,6 +6,8 @@ const Admin = () => {
   const [orders, setOrders] = useState([])
   const [products, setProducts] = useState([])
   const [users, setUsers] = useState([])
+  const [analytics, setAnalytics] = useState(null)
+  const [lowStock, setLowStock] = useState([])
   const [newProduct, setNewProduct] = useState({
     name: '', category: 'Mixed', price: '', stock: '', description: '', image: '', tags: ''
   })
@@ -14,6 +16,8 @@ const Admin = () => {
     api.get('/admin/orders').then(res => setOrders(res.data.orders))
     api.get('/products').then(res => setProducts(res.data.products))
     api.get('/admin/users').then(res => setUsers(res.data.users))
+    api.get('/analytics/analytics').then(res => setAnalytics(res.data.analytics)).catch(() => {})
+    api.get('/analytics/low-stock').then(res => setLowStock(res.data.products)).catch(() => {})
   }
 
   useEffect(() => { loadData() }, [])
@@ -43,7 +47,7 @@ const Admin = () => {
       <h1 style={{ marginBottom: '24px' }}>Admin Dashboard</h1>
 
       <div style={{ display: 'flex', gap: '12px', marginBottom: '24px' }}>
-        {['orders', 'products', 'users'].map(t => (
+        {['orders', 'products', 'users', 'analytics', 'lowstock'].map(t => (
           <button
             key={t}
             onClick={() => setTab(t)}
@@ -111,6 +115,45 @@ const Admin = () => {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {tab === 'analytics' && analytics && (
+        <div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px', marginBottom: '24px' }}>
+            <div className="card" style={{ padding: '16px', textAlign: 'center' }}>
+              <h3>₹{analytics.totalRevenue}</h3>
+              <p>Total Revenue</p>
+            </div>
+            <div className="card" style={{ padding: '16px', textAlign: 'center' }}>
+              <h3>{analytics.totalOrders}</h3>
+              <p>Total Orders</p>
+            </div>
+            <div className="card" style={{ padding: '16px', textAlign: 'center' }}>
+              <h3>₹{analytics.averageOrderValue}</h3>
+              <p>Avg Order Value</p>
+            </div>
+          </div>
+          <h3>Top Products</h3>
+          {analytics.topProducts.map(p => (
+            <div key={p.name} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px solid #eee' }}>
+              <span>{p.name}</span>
+              <strong>{p.qty} sold</strong>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {tab === 'lowstock' && (
+        <div>
+          <h3>Low Stock Alerts (≤ 10 units)</h3>
+          {lowStock.map(p => (
+            <div key={p.id} className="card" style={{ padding: '12px', marginBottom: '8px', display: 'flex', justifyContent: 'space-between' }}>
+              <span>{p.name}</span>
+              <strong style={{ color: p.stock < 5 ? 'red' : 'orange' }}>{p.stock} left</strong>
+            </div>
+          ))}
+          {lowStock.length === 0 && <p>All products have sufficient stock.</p>}
         </div>
       )}
 

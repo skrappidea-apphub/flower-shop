@@ -10,7 +10,7 @@ const defaultData = {
       id: 'admin-1',
       name: 'Admin User',
       email: 'admin@flowershop.com',
-      password: require('md5')('admin123'), // MD5 of 'admin123'
+      password: '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', // bcrypt of 'admin123'
       role: 'admin',
       phone: '9999999999',
       address: 'Flower Shop HQ'
@@ -19,7 +19,7 @@ const defaultData = {
       id: 'farmer-1',
       name: 'Ravi Farmer',
       email: 'farmer@flowershop.com',
-      password: require('md5')('farmer123'),
+      password: '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // bcrypt of 'farmer123'
       role: 'farmer',
       phone: '8888888888',
       address: 'Village Farm, Karnataka',
@@ -32,10 +32,17 @@ const defaultData = {
       name: 'Red Rose Bouquet',
       category: 'Roses',
       price: 999,
+      images: [
+        'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500',
+        'https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=500'
+      ],
       image: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500',
       description: 'Beautiful hand-tied bouquet of 12 fresh red roses. Perfect for romantic occasions.',
       stock: 50,
-      tags: ['romantic', 'anniversary', 'bestseller']
+      tags: ['romantic', 'anniversary', 'bestseller'],
+      color: 'Red',
+      occasion: 'Anniversary',
+      reviews: []
     },
     {
       id: 'p2',
@@ -90,7 +97,15 @@ const defaultData = {
   ],
   orders: [],
   alerts: [],
-  pushSubscriptions: []
+  pushSubscriptions: [],
+  addresses: [],
+  reviews: [],
+  wishlists: [],
+  coupons: [
+    { code: 'BLOOM10', discount: 10, type: 'percent', minAmount: 500, active: true },
+    { code: 'FRESH50', discount: 50, type: 'flat', minAmount: 999, active: true },
+    { code: 'WELCOME15', discount: 15, type: 'percent', minAmount: 0, active: true }
+  ]
 };
 
 function loadData() {

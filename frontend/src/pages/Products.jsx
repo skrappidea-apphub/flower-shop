@@ -5,16 +5,19 @@ import { useCart } from '../context/CartContext'
 
 const Products = () => {
   const [products, setProducts] = useState([])
-  const [categories, setCategories] = useState(['All'])
+  const [filters, setFilters] = useState({ categories: [], colors: [], occasions: [] })
   const [searchParams, setSearchParams] = useSearchParams()
   const [loading, setLoading] = useState(true)
   const { addToCart } = useCart()
 
   const category = searchParams.get('category') || 'All'
   const search = searchParams.get('search') || ''
+  const color = searchParams.get('color') || ''
+  const occasion = searchParams.get('occasion') || ''
+  const sort = searchParams.get('sort') || ''
 
   useEffect(() => {
-    api.get('/products/meta/categories').then(res => setCategories(res.data.categories))
+    api.get('/products/meta/filters').then(res => setFilters(res.data))
   }, [])
 
   useEffect(() => {
@@ -22,62 +25,57 @@ const Products = () => {
     const params = {}
     if (category !== 'All') params.category = category
     if (search) params.search = search
+    if (color) params.color = color
+    if (occasion) params.occasion = occasion
+    if (sort) params.sort = sort
+
     api.get('/products', { params })
       .then(res => setProducts(res.data.products))
       .finally(() => setLoading(false))
-  }, [category, search])
+  }, [category, search, color, occasion, sort])
+
+  const updateFilter = (key, value) => {
+    const params = Object.fromEntries(searchParams)
+    if (value) params[key] = value
+    else delete params[key]
+    setSearchParams(params)
+  }
 
   return (
     <div className="container" style={{ padding: '40px 20px' }}>
-      <h1 style={{ marginBottom: '24px' }}>Shop Flowers</h1>
+      <h1>Shop Flowers</h1>
 
-      <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '30px' }}>
-        {categories.map(cat => (
-          <button
-            key={cat}
-            onClick={() => setSearchParams({ category: cat, ...(search && { search }) })}
-            className={`btn ${category === cat ? '' : 'btn-outline'}`}
-            style={{ padding: '8px 18px' }}
-          >
-            {cat}
-          </button>
-        ))}
+      <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '20px 0' }}>
+        <select value={category} onChange={e => updateFilter('category', e.target.value)} className="btn btn-outline">
+          {filters.categories?.map(c => <option key={c}>{c}</option>)}
+        </select>
+        <select value={color} onChange={e => updateFilter('color', e.target.value)} className="btn btn-outline">
+          <option value="">All Colors</option>
+          {filters.colors?.map(c => <option key={c}>{c}</option>)}
+        </select>
+        <select value={occasion} onChange={e => updateFilter('occasion', e.target.value)} className="btn btn-outline">
+          <option value="">All Occasions</option>
+          {filters.occasions?.map(o => <option key={o}>{o}</option>)}
+        </select>
+        <select value={sort} onChange={e => updateFilter('sort', e.target.value)} className="btn btn-outline">
+          <option value="">Sort</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="newest">Newest</option>
+        </select>
       </div>
 
-      {search && (
-        <p style={{ marginBottom: '20px', color: 'var(--text-light)' }}>
-          Showing results for: <strong>{search}</strong>
-        </p>
-      )}
-
-      {loading ? (
-        <p style={{ textAlign: 'center' }}>Loading flowers...</p>
-      ) : products.length === 0 ? (
-        <p style={{ textAlign: 'center', padding: '40px' }}>No flowers found.</p>
-      ) : (
+      {loading ? <p>Loading...</p> : (
         <div className="grid">
-          {products.map(product => (
-            <div key={product.id} className="card">
-              <Link to={`/product/${product.id}`}>
-                <img src={product.image} alt={product.name} style={{ width: '100%', height: '220px', objectFit: 'cover' }} />
+          {products.map(p => (
+            <div key={p.id} className="card">
+              <Link to={`/product/${p.id}`}>
+                <img src={p.images?.[0] || p.image} alt={p.name} loading="lazy" style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
               </Link>
-              <div style={{ padding: '16px' }}>
-                <h3 style={{ fontSize: '17px', marginBottom: '6px' }}>{product.name}</h3>
-                <p style={{ fontSize: '13px', color: 'var(--text-light)', marginBottom: '8px' }}>{product.category}</p>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ color: 'var(--primary)', fontWeight: 600, fontSize: '18px' }}>₹{product.price}</span>
-                  <button
-                    onClick={() => addToCart(product)}
-                    className="btn"
-                    style={{ padding: '8px 16px', fontSize: '13px' }}
-                    disabled={product.stock < 1}
-                  >
-                    {product.stock < 1 ? 'Out of Stock' : 'Add to Cart'}
-                  </button>
-                </div>
-                <p style={{ fontSize: '12px', color: product.stock < 5 ? '#e65100' : 'var(--text-light)', marginTop: '6px' }}>
-                  {product.stock < 1 ? 'Out of stock' : `${product.stock} in stock`}
-                </p>
+              <div style={{ padding: '12px' }}>
+                <h3>{p.name}</h3>
+                <p style={{ color: 'var(--primary)', fontWeight: 600 }}>₹{p.price}</p>
+                <button onClick={() => addToCart(p)} className="btn" style={{ marginTop: '8px', width: '100%' }}>Add to Cart</button>
               </div>
             </div>
           ))}

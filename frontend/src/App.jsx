@@ -14,6 +14,9 @@ import Orders from './pages/Orders'
 import Admin from './pages/Admin'
 import FarmerDashboard from './pages/FarmerDashboard'
 import Alerts from './pages/Alerts'
+import Profile from './pages/Profile'
+import Wishlist from './pages/Wishlist'
+import Occasion from './pages/Occasion'
 import ProtectedRoute from './components/ProtectedRoute'
 
 function App() {
@@ -41,6 +44,17 @@ function App() {
                     <Orders />
                   </ProtectedRoute>
                 } />
+                <Route path="/profile" element={
+                  <ProtectedRoute>
+                    <Profile />
+                  </ProtectedRoute>
+                } />
+                <Route path="/wishlist" element={
+                  <ProtectedRoute>
+                    <Wishlist />
+                  </ProtectedRoute>
+                } />
+                <Route path="/occasion/:name" element={<Occasion />} />
                 <Route path="/farmer" element={
                   <ProtectedRoute farmerOnly>
                     <FarmerDashboard />

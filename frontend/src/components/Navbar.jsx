@@ -78,7 +78,9 @@ const Navbar = () => {
                   <Link to="/admin" style={{ textDecoration: 'none', color: 'var(--primary)', fontWeight: 600 }}>Admin</Link>
                 </>
               )}
+              <Link to="/wishlist" style={{ textDecoration: 'none', color: 'var(--text)', fontWeight: 500 }}>Wishlist</Link>
               <Link to="/orders" style={{ textDecoration: 'none', color: 'var(--text)', fontWeight: 500 }}>Orders</Link>
+              <Link to="/profile" style={{ textDecoration: 'none', color: 'var(--text)', fontWeight: 500 }}>Profile</Link>
               <span style={{ color: 'var(--text-light)' }}>Hi, {user.name.split(' ')[0]}</span>
               <button onClick={handleLogout} className="btn" style={{ padding: '8px 18px', fontSize: '14px' }}>
                 Logout

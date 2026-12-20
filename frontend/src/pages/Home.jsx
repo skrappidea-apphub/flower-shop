@@ -56,8 +56,8 @@ const Home = () => {
         <div className="container">
           <h2 style={{ textAlign: 'center', marginBottom: '40px' }}>Shop by Occasion</h2>
           <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
-            {['Anniversary', 'Birthday', 'Sympathy', 'Congratulations', 'Just Because'].map(cat => (
-              <Link key={cat} to={`/products?search=${cat}`} className="btn btn-outline">
+            {['Birthday', 'Anniversary', 'Sympathy', 'Congratulations'].map(cat => (
+              <Link key={cat} to={`/occasion/${cat.toLowerCase()}`} className="btn btn-outline">
                 {cat}
               </Link>
             ))}

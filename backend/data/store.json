@@ -49,6 +49,16 @@
       "phone": "9999999900",
       "address": "",
       "createdAt": "2026-12-19T17:09:55.546Z"
+    },
+    {
+      "id": "ef7f88ae-5853-43b1-9d97-a2374d404dc8",
+      "name": "mahesh",
+      "email": "mahesh@gmail.com",
+      "password": "$2a$10$2KfUdoxViPzzDBo6CHszB.TxlWw2mZkmTcPiFx8zsIqsSP3VtJoFm",
+      "role": "customer",
+      "phone": "9999990000",
+      "address": "",
+      "createdAt": "2026-12-22T09:32:36.988Z"
     }
   ],
   "products": [
@@ -73,7 +83,7 @@
       "price": 1299,
       "image": "https://images.unsplash.com/photo-1468327768560-75b778cbb551?w=500",
       "description": "Elegant white lilies with greenery. Symbol of purity and peace.",
-      "stock": 30,
+      "stock": 29,
       "tags": [
         "sympathy",
         "elegant",
@@ -153,7 +163,43 @@
       "uploadedAt": "2026-12-19T17:06:02.868Z"
     }
   ],
-  "orders": [],
+  "orders": [
+    {
+      "id": "4df0e9ac-ec38-4d84-9a92-46c178d50bac",
+      "userId": "ef7f88ae-5853-43b1-9d97-a2374d404dc8",
+      "userName": "mahesh",
+      "items": [
+        {
+          "productId": "p2",
+          "name": "White Lily Arrangement",
+          "price": 1299,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1468327768560-75b778cbb551?w=500"
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Customer",
+        "phone": "9999999999",
+        "street": "Delivery Address",
+        "city": "City",
+        "pincode": "000000"
+      },
+      "paymentMethod": "demo",
+      "paymentId": "pay_1797932154693",
+      "totalAmount": 1299,
+      "deliveryDate": "2026-12-23",
+      "deliverySlot": "10:00 AM - 1:00 PM",
+      "status": "confirmed",
+      "tracking": [
+        {
+          "status": "confirmed",
+          "time": "2026-12-22T09:35:54.751Z",
+          "message": "Order confirmed"
+        }
+      ],
+      "createdAt": "2026-12-22T09:35:54.751Z"
+    }
+  ],
   "alerts": [
     {
       "id": "6cb06689-02ca-4a49-bb59-dde748094e06",
